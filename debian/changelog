@@ -1,3 +1,9 @@
+llx-edition-studio (1.6.5) jammy; urgency=medium
+
+  * Fix cinelerra
+
+ -- Juanma1980 <juanma1980@gmail.com>  Mon, 07 Dec 2026 07:59:14 +0100
+
 llx-edition-studio (1.6.4) jammy; urgency=medium
 
   * Removed slowmovideo from pkg list
