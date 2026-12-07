@@ -1,12 +1,11 @@
 #!/bin/bash
 
 ACTION="$1"
+source /usr/share/llx-edition-studio/cin.url
 
 shift
 
 PACKAGE_LIST=$@
-
-
 
 case $ACTION in
 
@@ -18,6 +17,12 @@ case $ACTION in
 				apt update
 				apt install python3-openshot -y
 				echo " * * Pre-Installed python3-openshot * * "
+			fi
+
+			if [[ " ${PACKAGE_LIST[*]} " == *" cin "* ]]; then
+				echo " * * Start Pre-Installing python3-appimagemanager * * "
+				apt install python3-appimagemanager -y
+				echo " * * Pre-Installed python3-appimagemananager * * "
 			fi
 
 			if [[ " ${PACKAGE_LIST[*]} " == *" selene "* ]]; then
@@ -41,6 +46,15 @@ case $ACTION in
 		#END libdvd-package
 			
 	;;	
+
+	installPackage)
+		for ix in $PACKAGE_LIST
+		do
+			if [[ " $ix " == " cin " ]];then
+				python3 -c "from appimagemanager import appmanager;a=appmanager();a.installApp(\"$CIN_URL\")"
+			fi
+		done
+	;;
 
 	remove)
 
